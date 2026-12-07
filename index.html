@@ -690,7 +690,7 @@ var nzR=mulberry(42),nzState=envReset(nzR,12);
 function nzDraw(){var n=+$('#nzS').value;$('#nzV').textContent=n;
   if(nzState.nz.length!==n)nzState.nz=mkNoise(nzR,n);
   var cols=Math.max(1,Math.min(10,Math.ceil(n/CH))),nb='';for(var i=0;i<n;i++)nb+='<div class="'+(nzState.nz[i]?'nz1':'')+'"></div>';
-  $('#nzBoards').innerHTML='<div><div class="lb">공받기 판 (공 · 막대)</div><div class="board" style="width:170px;grid-template-columns:repeat('+CW+',1fr)">'+boardHTML(nzState)+'</div></div>'+
+  $('#nzBoards').innerHTML='<div><div class="lb">공받기 판 (공 · 막대)</div><div class="board" style="width:140px;grid-template-columns:repeat('+CW+',1fr)">'+boardHTML(nzState)+'</div></div>'+
     (n?'<div><div class="lb">잡음 칸 '+n+'개 (결정과 무관)</div><div class="board" style="max-width:'+(cols*44)+'px;grid-template-columns:repeat('+cols+',1fr)">'+nb+'</div></div>':'');
   var outR=CW*CH+CW+n,floor=0.25*n;
   $('#nzBa').innerHTML='<div><span>관찰 복원: 맞힐 출력</span><b>'+outR+'<i> 개</i></b></div><div><span>관찰 복원: 손실 바닥</span><b>'+floor.toFixed(2)+'</b></div>'+
